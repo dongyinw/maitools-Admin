@@ -1,7 +1,6 @@
 services:
   maitools-admin:
-    build: .                     # 本地构建：docker compose up -d --build
-    image: maitools-admin:latest # 如需用 GHCR 镜像，改为 ghcr.io/dongyinw/maitools-admin:latest 并删除 build 行
+    image: ghcr.io/dongyinw/maitools-admin:latest   # GitHub Actions 自动构建推送
     container_name: maitools-admin
     restart: unless-stopped
     ports:
