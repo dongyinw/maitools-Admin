@@ -1,7 +1,6 @@
 services:
   maitools-admin:
-    build: .
-    image: maitools-admin:latest
+    image: ghcr.io/dongyinw/maitools-admin:latest   # GitHub Actions 自动构建推送
     container_name: maitools-admin
     restart: unless-stopped
     ports:
