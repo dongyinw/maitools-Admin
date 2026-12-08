@@ -1,0 +1,25 @@
+name: Build Docker image & Release tar
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t maitools-admin:latest .
+      - run: docker save -o maitools-admin.tar maitools-admin:latest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maitools-admin-image
+          path: maitools-admin.tar
+      - if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: maitools-admin.tar
+          body: |
+            导入镜像：`docker load -i maitools-admin.tar`
+            运行：`docker run -d -p 8000:8000 -v $PWD/data:/data -e ADMIN_PASSWORD=你的密码 maitools-admin:latest`

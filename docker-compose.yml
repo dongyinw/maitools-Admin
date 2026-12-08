@@ -1,0 +1,13 @@
+services:
+  maitools-admin:
+    build: .
+    image: maitools-admin:latest
+    container_name: maitools-admin
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: change_me_now   # 仅首次启动时创建超管使用，请修改
+    volumes:
+      - ./data:/data
